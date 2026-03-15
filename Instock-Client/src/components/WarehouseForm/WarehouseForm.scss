@@ -1,0 +1,157 @@
+// .warehouse-form {
+//   display: flex;
+//   flex-direction: column;
+//   /* next few line add by Mike */
+//   width: 100%;
+//   position: absolute;
+//   // top: 92px;
+//   // left: 130px;
+//   z-index: 2;
+//   background: white;
+//   border-radius: 3px;
+// }
+
+.formBody {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+
+.col {
+  min-width: 0;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 8px 0 18px;
+  color: #0b1a33;
+}
+
+.divider {
+  width: 1px;
+  background: #e8ecf3;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0b1a33;
+  box-sizing: border-box;
+}
+
+.labelText {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0b1a33;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  border: 1px solid #cdd6e5;
+  border-radius: 22px;
+  padding: 12px 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+.textarea {
+  border-radius: 14px;
+  resize: vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: #2e66ff;
+  box-shadow: 0 0 0 3px rgba(46, 102, 255, 0.12);
+}
+
+.inputError {
+  border-color: #d32f2f !important;
+  box-shadow: none !important;
+}
+
+.error {
+  color: #d32f2f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.radioRow {
+  display: flex;
+  gap: 22px;
+  padding: 10px 0 0;
+  font-weight: 600;
+  color: #0b1a33;
+}
+
+.radioLabel {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.formFooter {
+  border-top: 1px solid #e8ecf3;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  border-radius: 22px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+
+
+  &.btn__secondary {
+    background: #ffffff;
+    border-color: #cdd6e5;
+    color: #0b1a33;
+    border: 1px solid rgb(205, 214, 229)
+  }
+
+  &.btn__primary {
+    border-radius: 22px;
+    background: #2e66ff;
+    color: #ffffff;
+  }
+}
+
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.apiError {
+  margin-right: auto;
+  color: #d32f2f;
+  font-weight: 700;
+}
+
+.label,
+.input,
+.select,
+.textarea {
+  box-sizing: border-box;
+}

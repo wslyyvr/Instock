@@ -1,0 +1,102 @@
+@use "../../styles/variables" as *;
+@use "../../styles/functions" as *;
+@use "../../styles/mixin" as *;
+.popupPart{
+    position: fixed;
+    left: pxToRem(0); 
+    top: pxToRem(0);
+    width: 100%;
+    height: 100%;
+    //border: 1px solid red;
+    background: rgba(0, 0, 0, 0.45); 
+    inset: 0;
+    z-index: 3;
+    .popupBox {
+        position: absolute;
+        left: pxToRem(304); 
+        top: pxToRem(185);
+        background: white;
+        width: 52%;
+        display: flex;
+        flex-direction: column;
+        gap: pxToRem(16);
+        .popUpHeader{
+            //border: 1px solid red;
+            margin-top: pxToRem(16);
+            margin-left: pxToRem(16);
+            margin-right: pxToRem(16);
+            display: flex;
+            justify-content: flex-end;
+            .closeIcon{
+                width: pxToRem(24);
+                aspect-ratio: 1 / 1;
+                //border: 1px solid red;
+            }
+        }
+        .popupInfo{
+             //border: 1px solid red;
+             display: flex;
+             flex-direction: column;
+             gap:pxToRem(16);
+             margin-left: pxToRem(16);
+             margin-right: pxToRem(16);
+             margin-top: pxToRem(-14);
+             h1{
+                //border: 1px solid red;
+                font-family: 'Titillium Web', sans-serif;
+                font-weight: 600;
+                font-size: pxToRem(32);
+                line-height: pxToRem(40);
+                letter-spacing: 0;
+                padding:0;
+                margin:0;
+             }
+             p{
+                //border: 1px solid red;
+                font-family: 'Titillium Web', sans-serif;
+                font-weight: 400;
+                font-size: pxToRem(16);
+                line-height:pxToRem(28);
+                letter-spacing: 0%;
+                padding:0;
+                margin:0;
+             }
+        }
+        .popupFooter{
+            //border: 1px solid red;
+            display: flex;
+            justify-content: flex-end;
+            margin-left: pxToRem(16);
+            margin-right: pxToRem(16);
+            margin-top: pxToRem(16);
+            margin-bottom: pxToRem(40);
+            
+            .popupButtonPart{
+                //border: 1px solid red;
+                display: flex;
+                flex-direction: row;
+                gap:pxToRem(16);
+                .cancelBtn{
+                    background: yellow;
+                }
+            }
+        }
+       
+    }
+}
+
+
+
+
+
+@include tablet{
+    .popupPart{
+        //border: 1px solid red;
+        .popupBox{
+            //border: 1px solid red;
+            width: 87.5%;
+            left: pxToRem(48); 
+        } 
+    }
+}
+

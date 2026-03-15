@@ -1,0 +1,121 @@
+@use "./../../styles/variables.scss" as *;
+@use "./../../styles/mixin.scss" as *;
+@use "./../../styles/global.scss" as *;
+
+
+.warehouse-edit-page {
+
+
+    position: relative;
+
+}
+
+.warehouse-edit {
+
+    display: flex;
+    flex-direction: column;
+    /* next few line add by Mike */
+   width: 80%;
+    position: absolute;
+     top: 92px;
+     left: 130px;
+    z-index: 2;
+    background: white;
+    border-radius: 3px;
+    max-height: 672px;
+    // overflow-y: auto;
+
+    @include desktop {
+        min-width: 1020px;
+        // margin: 92px 130px;// removed by Mkke
+        box-shadow: 0 2px 5px rgba(19, 24, 44, 0.1);
+        
+        
+       
+        left: 130px;
+        z-index: 2;
+        //border: 1px solid red;
+    }
+
+    @include tablet {
+        left: 32px;
+        width: 91.1%;
+    }
+
+    &__header {
+        top: 0;
+        z-index: 9999;
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 30px 0 30px;
+        border-bottom: 1px solid $color-cloud;
+
+        &-left {
+            display: flex;
+            gap: 8px;
+
+            &-back {
+                height: 24px;
+                width: 24px;
+                position: relative;
+                top: 34px;
+            }
+
+            &-title {
+                @include desktop {
+                    font-size: 32px;
+                    font-weight: 600;
+                    color: $color-instock-black;
+                }
+            }
+        }
+
+        &-right {
+            padding: 24px;
+
+            &-edit {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 38px;
+                padding: 8px 16px;
+                gap: 10px;
+                background-color: $color-instock-indigo;
+                border-radius: 20px;
+                color: $color-white;
+
+                img {
+                    height: 20px;
+                }
+            }
+        }
+    }
+
+}
+
+
+
+
+.mobile-only {
+    display: block;
+    // next few line add by Mike
+    position: absolute;
+    z-index: 2;
+
+    @media screen and (min-width: 375px) and (max-width: 767px) {
+        position: absolute;
+        width: 92%;
+        top: 136px;
+        left: 16px;
+        max-height: 1790px;
+        z-index: 2;
+    }
+
+    @include tablet {
+        display: none;
+    }
+
+    @include desktop {
+        display: none;
+    }
+}

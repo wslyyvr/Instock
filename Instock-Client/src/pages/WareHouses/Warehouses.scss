@@ -1,0 +1,463 @@
+@use "./../../styles/variables.scss" as *;
+@use "./../../styles/mixin.scss" as *;
+
+.warehouse-list {
+  overflow-y: visible;
+  max-height: none;
+
+  @include desktop {
+    max-height: 672px;
+    overflow-y: auto;
+  }
+
+  position: absolute;
+  //width: 343px; Jes did
+  border-radius: 3px;
+  background-color: $color-white;
+  box-shadow: 0 2px 5px rgba(19, 24, 44, 0.1); //color $13182C
+  /* next few line add by Mike */
+
+  width: 80%;
+  position: absolute;
+  top: 92px;
+  left: 130px;
+  z-index: 2;
+  //overflow-y: auto;
+  //border: 1px solid red;
+
+  @include tablet {
+    //next few line removed by Mike
+    // width: 704px;
+    // margin: 92px 32px 0px 92px;
+    width: 91.1%;
+    max-height: 672px;
+    overflow-y: auto;
+    position: absolute;
+    left: 32px;
+  }
+  @include desktop {
+    //next few line removed by Mike
+    //width: 1020px;
+    //  margin: 92px 130px 22px 130px;
+
+    //next few line add by Mike
+    width: 80%;
+    max-height: 672px;
+    overflow-y: auto;
+    position: absolute;
+    top: 92px;
+    left: 130px;
+    z-index: 2;
+  }
+  //next few line add by Mike
+  @media screen and (min-width: 375px) and (max-width: 767px) {
+    width: 92%;
+    max-height: 1790px;
+    top: 136px;
+    left: 16px;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+    padding: 40px 30px 0 30px;
+    gap: 0.75rem;
+    @include tablet {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+      padding: 30px 20px 0px 30px;
+    }
+    @include desktop {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+      padding: 40px 40px 12px 40px;
+    }
+  }
+
+  &__title {
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 40px;
+      letter-spacing: 0%;
+      color: $color-instock-black;
+      margin: 0;
+      text-align: left;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    @include tablet {
+      flex-direction: row;
+    }
+    @include desktop {
+      flex-direction: row;
+    }
+  }
+
+  &__search {
+    height: 38px;
+    padding: 0 1rem;
+    background-color: $color-white;
+    border: 1px solid #bdc5d5;
+    border-radius: 20px;
+    box-sizing: border-box;
+    width: 100%;
+    font-size: 1rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    @include desktop{
+      width: 274px;
+    }
+    &-input{
+      border: none;
+      &:focus{
+        outline: none;
+      }
+      @include tablet{
+        width: 100%;
+      }
+    }
+    &-icon{
+      height: 24px;
+    }
+    @include tablet {
+      width: 185px;
+      padding: 0 1rem;
+    }
+    @include desktop {
+      width: 274px;
+      padding: 0 1rem;
+    }
+    &:focus-within {
+  border: 1px solid #2e66ff;
+}
+  }
+
+  &__add-btn {
+    width: 168px;
+    height: 38px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 22px;
+    letter-spacing: 0%;
+    background-color: $color-instock-indigo;
+    color: $color-white;
+    border: $color-instock-indigo;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    box-sizing: border-box;
+    width: 100%;
+    @include tablet{
+      font-size: 14px;
+    }
+    &:hover {
+      background-color: #1f4fd8;
+    }
+  }
+
+  &__body {
+    background-color: $color-white;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  &__table {
+    width: 100%;
+  }
+
+  &__row-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 40px 11px 40px;
+    background-color: #f7f8fa;
+    text-align: left;
+
+    @include tablet{
+      padding: 6px 30px 6px 30px;
+    }
+    span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #5c667e;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  &__cheveron {
+    height: 20px;
+    width: 20px;
+    position: relative;
+    top: 0px;
+    transition: transform 0.2s ease;
+    &:hover .warehouse-list__cheveron {
+      transform: translateX(4px);
+    }
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    padding: 16px 3cqmax;
+    border-bottom: 1px solid #e1e4ea;
+    
+    @include tablet {
+      padding: 6px 30px;
+      &:hover {
+        background-color: #f1f4ff;
+      }
+    }
+    @include desktop {
+      padding: 16px 40px;
+      &:hover {
+        background-color: #f1f4ff;
+      }
+    }
+
+    span {
+      @include tablet {
+        font-size: 0.9rem;
+        color: #13182c;
+      }
+      @include desktop {
+        font-size: 0.9rem;
+        color: #13182c;
+      }
+    }
+
+    .warehouse-list__row-name {
+      color: #2e66ff;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0%;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+    .warehouse-list__address {
+       display: flex;
+      align-items: center;
+      // &:hover{
+      // text-decoration: underline;
+      // text-decoration-color: $color-instock-indigo;
+      // }
+    }
+    .warehouse-list__name {
+       display: flex;
+      align-items: center;
+      // &:hover{
+      // text-decoration: underline;
+      // text-decoration-color: $color-instock-indigo;
+      // }
+    }
+    &-info {
+      display: flex;
+      flex-direction: column;
+      // &:hover{
+      // text-decoration: underline;
+      // text-decoration-color: $color-instock-indigo;
+      // }
+    }
+    .warehouse-list__actions {
+      gap: 24px;
+    }
+  }
+
+  &__actions-cell {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+
+  &__btn {
+    background: none;
+    border: none;
+    //padding: 0.25rem;
+
+    &--delete {
+      background: none;
+      border: none;
+      padding: 0;
+      height: 24px;
+      width: 24px;
+
+      &:hover {
+      }
+    }
+
+    &--edit {
+      background: none;
+      border: none;
+      padding: 0;
+      height: 24px;
+      width: 24px;
+
+      &:hover {
+      }
+    }
+  }
+}
+
+//table widths
+.warehouse {
+  &__sort {
+    height: 16px;
+    position: relative;
+    top: 4px;
+  }
+  &__warehouse {
+    width: 8vw;
+    @include tablet{
+      width: 11vw;
+    }
+  }
+  &__address {
+    width: 17vw;
+     @include tablet{
+      width: 12vw;
+    }
+  }
+  &__contact-name {
+    width: 9vw;
+     @include tablet{
+      width: 14vw;
+    }
+  }
+  &__contact-information {
+    width: 15vw;
+     @include tablet{
+      width: 18vw;
+    }
+  }
+  &__action {
+    width: 4vw;
+     @include tablet{
+      width: 12vw;
+    }
+  }
+  &-mobile {
+    &__left {
+      display: flex;
+      flex-direction: column;
+      width: 50vw;
+      padding: 0 15px 5px 0;
+    }
+    &__right {
+      display: flex;
+      flex-direction: column;
+      width: 50vw;
+      padding: 0 0 5px 5px;
+    }
+    &-list {
+      &__table {
+      }
+      &__row {
+        border-top: 1px solid $color-cloud;
+        border-bottom: none;
+        padding: 16px 32px;
+      }
+      &__header {
+        height: 16px;
+        font-weight: 600;
+        font-size: 11px;
+        line-height: 16px;
+        letter-spacing: 0%;
+        color: $color-slate;
+        white-space: nowrap;
+      }
+      &__text {
+        font-weight: 400;
+        font-size: 13px;
+        line-height: 20px;
+        letter-spacing: 0%;
+        color: $color-instock-black;
+        padding: 0.25rem 0 0.75rem 0;
+        width: 100%;
+        &-cheveron {
+          height: 20px;
+          width: 20px;
+          position: relative;
+          top: 6px;
+        }
+      }
+      &__address {
+        height: 60px;
+      }
+      &__name {
+        color: $color-instock-indigo;
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: 0%;
+        padding: 0 0 0.65rem 0;
+        &:hover {
+          text-decoration: underline;
+          text-decoration-color: $color-instock-indigo;
+        }
+      }
+      &__btn--delete {
+        padding: 4px 0 0 0;
+        display: flex;
+        background-color: $color-white;
+        justify-content: left;
+      }
+      &__btn--edit {
+        padding: 4px 0 0 0;
+        display: flex;
+        background-color: $color-white;
+        justify-content: right;
+      }
+    }
+  }
+}
+
+.mobile-toggle-off {
+  display: none;
+}
+
+.mobile-toggle-on {
+  display: block;
+  box-shadow: 0 2px 5px rgba(19, 24, 44, 0.1);
+}
+
+.tablet-desktop-on {
+  @include tablet {
+    display: block;
+  }
+  @include desktop {
+    display: block;
+  }
+}
+
+.tablet-desktop-off {
+  @include tablet {
+    display: none;
+  }
+  @include desktop {
+    display: none;
+  }
+}
+.warehouse-list__cheveron {
+  display: inline-block;
+  transition: transform 200ms ease;
+  will-change: transform;
+}
+
+.warehouse-list__row:hover .warehouse-list__cheveron {
+  transform: translateX(4px);
+}

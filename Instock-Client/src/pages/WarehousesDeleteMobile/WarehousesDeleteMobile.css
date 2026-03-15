@@ -1,0 +1,50 @@
+.WarehousesDeletePage {
+  width: 375px;
+  margin: 0 auto;
+  padding: 1rem 0;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.WarehousesDeletePage .DeletePageBox {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+.WarehousesDeletePage .DeletePageBox .DeletePageHeader {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.25rem;
+}
+.WarehousesDeletePage .DeletePageBox .DeletePageHeader button img {
+  width: 1.5rem;
+  aspect-ratio: 1/1;
+}
+.WarehousesDeletePage .DeletePageBox .DeletePageInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.WarehousesDeletePage .DeletePageBox .DeletePageInfo h1 {
+  font-family: "Titillium Web", sans-serif;
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 2rem;
+  margin: 0;
+}
+.WarehousesDeletePage .DeletePageBox .DeletePageInfo p {
+  font-family: "Titillium Web", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.625rem;
+  margin: 0;
+}
+.WarehousesDeletePage .DeletePageBox .DeletePageFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 23.8125rem;
+  margin-bottom: 0rem;
+}/*# sourceMappingURL=WarehousesDeleteMobile.css.map */

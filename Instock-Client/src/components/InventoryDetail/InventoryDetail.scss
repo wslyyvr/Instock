@@ -1,0 +1,185 @@
+@use "../../styles/variables" as *;
+@use "../../styles/functions" as *;
+@use "../../styles/mixin" as *;
+
+.InventoryDetailBlock {
+    width: 80%;
+    //height: pxToRem(500);
+    top: pxToRem(92);
+    left: pxToRem(130);
+    margin-left: auto;
+    margin-right: auto;
+    position: absolute;
+    //border: 1px solid red;
+    background-color: white;
+    z-index: 2;
+    .InventoryDetailTop{
+         border-bottom: 1px solid #BDC5D5;
+         width: 100%;
+        .InventoryDetailTopItems{
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: pxToRem(32); 
+            margin-bottom: pxToRem(21); 
+            width: 92.15%;
+            //border: 1px solid RED;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between; 
+            .InventoryDetailTopleft{
+                //border: 1px solid red;
+                display: flex;
+                flex-direction: row;
+                gap:pxToRem(8); 
+                // .backIcon{
+                //     border: 1px solid red;
+                // }
+                h1 {
+                    font-family: "Titillium Web", Arial, sans-serif;
+                    font-weight: 600;
+                    font-size: pxToRem(32);
+                    line-height: pxToRem(40);
+                    letter-spacing: 0;
+                    margin: 0;
+                    //border: 1px solid red;
+                }
+            }
+            //direction: space-between;
+
+        }
+        
+    }
+    .InventoryDetailMainTable{
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: pxToRem(24);
+        margin-bottom: pxToRem(24);
+        width: 92.15%;
+        //border: 1px solid RED;
+        display: flex;
+        flex-direction: row;
+        gap: pxToRem(40);
+        .InventoryDetailLeftTable{
+           //border-right: 1px solid #BDC5D5;
+            width: 45.73%;
+            //border: 1px solid RED;
+            .InventoryDetailTableLabel{
+                font-family: 'Titillium Web', sans-serif;
+                font-weight: 600;
+                font-size: pxToRem(12);      
+                line-height: 1.5;       
+                letter-spacing: 0;      
+                text-transform: uppercase;
+                color: #5C667E;
+
+            }
+            .InventoryDetailTableValue{
+                height: pxToRem(70);
+                font-family: 'Titillium Web', sans-serif; 
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 22px;       
+                letter-spacing: 0;      
+                color: #13182C;        
+               //border: 1px solid RED;
+                 vertical-align: top;
+
+            }
+        }
+        .InventoryDetailTableBar{
+             //width: 0.01px;
+             //height: 100%;
+             border: 1px solid #BDC5D5;
+        }
+        .InventoryDetailRightTable{
+             width: 45.73%;
+            //border: 1px solid RED;
+            .InventoryDetailTableLabel{
+                font-family: 'Titillium Web', sans-serif;
+                font-weight: 600;
+                font-size: pxToRem(12);      
+                line-height: 1.5;       
+                letter-spacing: 0;      
+                text-transform: uppercase;
+                color: #5C667E;
+
+            }
+            .InventoryDetailTableValue{
+                height: pxToRem(70);
+                font-family: 'Titillium Web', sans-serif; 
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 22px;       
+                letter-spacing: 0;      
+                color: #13182C;        
+                //border: 1px solid RED;
+                 vertical-align: top;    
+            }
+            .status--in {
+                padding-left: pxToRem(8);
+                padding-right: pxToRem(8);
+                padding-top: pxToRem(4);
+                padding-bottom: pxToRem(4);
+                //border: 1px solid red;
+                border-radius: pxToRem(20);
+                background-color: #15846312;
+                color: #158463;
+            }
+            .status--out {
+                //background-color: #FDE8E8;
+                color: #C94515;
+            }
+        }
+    }
+}
+
+@include tablet {
+ .InventoryDetailBlock {
+    left: pxToRem(32);
+    width: 91.1%;
+  }
+}
+
+
+@media screen and (min-width: 375px) and (max-width: 767px) {
+  .InventoryDetailBlock {
+        width: 92%;
+        //border: 1px solid red;
+        //height: pxToRem(500);
+        top: pxToRem(136);
+        left: pxToRem(16);
+        .InventoryDetailTop {
+           // border: 1px solid red;
+        .InventoryDetailTopItems {
+            //border: 1px solid red;
+            .InventoryDetailTopleft {
+            h1 {
+                font-size: pxToRem(28);
+                line-height: pxToRem(36);
+                //border: 1px solid red;
+            }
+            }
+        }
+        }
+        .InventoryDetailMainTable{
+            flex-direction: column;
+            gap:0;
+            .InventoryDetailLeftTable{
+                width: 100%;
+                //border: 1px solid red;
+                .InventoryDetailTableValue{
+                    font-size:  pxToRem(13);
+                }
+            }
+            .InventoryDetailTableBar{
+                //width: 0.01px;
+                //height: 100%;
+                border: 0px solid #BDC5D5;
+            }
+             .InventoryDetailRightTable{
+                //border: 1px solid red;
+                width: 100%;
+             }
+        } 
+    }   
+}

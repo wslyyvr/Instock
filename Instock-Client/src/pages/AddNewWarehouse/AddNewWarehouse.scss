@@ -1,0 +1,82 @@
+.addWarehouseShell {
+  // removed by Mike
+  //min-height: 100vh;
+  display: flex;
+  /* next few line add by Mike */
+  width: 80%;
+  position: absolute;
+  top: 92px;
+  left: 130px;
+  z-index: 2;
+
+  @media screen and (min-width: 768px) and (max-width: 1279px) {
+
+    left: 32px;
+    width: 91.1%;
+    /* border: 1px solid red; */
+
+  }
+
+  @media screen and (min-width: 375px) and (max-width: 767px) {
+
+    top: 136px;
+    left: 16px;
+    width: 91.1%;
+    /* border: 1px solid red; */
+
+  }
+  //border: 1px solid yellow; 
+
+}
+  .add-warehouse-page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    // padding: 32px 16px;
+    box-sizing: border-box;
+    // /border: 1px solid green; 
+  
+  }
+  .card {
+      width: 100%;
+      //max-width: 2000px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+      //border: 1px solid #e8ecf3;
+      //border: 1px solid red;
+      margin: 0;
+
+    }
+
+
+
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #e8ecf3;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  color: #0b1a33;
+}
+
+.iconButton {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #2e66ff;
+  padding: 6px;
+  border-radius: 20px;
+}
+
+.iconButton:hover {
+  background: rgba(46, 102, 255, 0.08);
+}

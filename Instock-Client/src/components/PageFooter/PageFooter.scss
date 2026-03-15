@@ -1,0 +1,44 @@
+@use "../../styles/variables" as *;
+@use "../../styles/functions" as *;
+@use "../../styles/mixin" as *;
+
+
+
+.PageFooter {
+  position: relative; 
+  width: 100%;
+  background-color: #2E66E507;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: pxToRem(853);  
+  padding-bottom: pxToRem(48); 
+
+  p {
+    margin: 0 auto; // 水平居中
+    text-align: center;
+    font-family: 'Titillium Web', sans-serif;
+    font-weight: 400;
+    font-size: pxToRem(12);
+    line-height: pxToRem(18);
+    white-space: nowrap;
+    color: $color-slate;
+  }
+
+}
+
+@include tablet {
+    .PageFooter{
+        width:  100%;
+    }  
+}
+
+ @media screen and (min-width: 375px) and (max-width: 767px) {
+    .PageFooter{
+        width:  100%;
+        padding-top: pxToRem(1980);  
+        padding-bottom: pxToRem(40); 
+    }  
+}
+

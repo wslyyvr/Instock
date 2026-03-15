@@ -1,0 +1,135 @@
+/* ===== Page Layout ===== */
+
+.editInventoryShell {
+  /* min-height: 100vh; */
+  display: flex;
+  /* next few line add by Mike */
+  width: 80%;
+  position: absolute;
+  top: 92px;
+  left: 130px;
+  z-index: 2;
+}
+
+
+   /* next few line add by Mike */
+ @media screen and (min-width: 768px) and (max-width: 1279px) {
+    .editInventoryShell {
+      left: 32px;
+      width:  91.1%;
+      /* border: 1px solid red; */
+    }  
+}
+ @media screen and (min-width: 375px) and (max-width: 767px) {
+    .editInventoryShell {
+      top:136px;
+      left: 16px;
+      width:  91.1%;
+      /* border: 1px solid red; */
+    }  
+}
+
+.edit-inventory-page {
+   /* next few line remove by Mike */
+  /* flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px; */
+  /* box-sizing: border-box; */
+  width: 100%;
+}
+
+/* ===== Card ===== */
+
+.edit-card {
+  width: 100%;
+  /* max-width: 1100px; */
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e8ecf3;
+}
+
+.edit-card-header {
+  padding: 24px;
+  border-bottom: 1px solid #e8ecf3;
+}
+
+.edit-card-header h1 {
+  margin: 0;
+}
+
+.edit-card-subtitle {
+  margin-top: 6px;
+  color: #637083;
+  font-size: 14px;
+}
+
+/* ===== Card Body ===== */
+
+.edit-card-body {
+  padding: 24px;
+}
+
+/* ===== Form ===== */
+
+.edit-form {
+  display: grid;
+  gap: 20px;
+}
+
+.form-group {
+  display: grid;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #d4dae5;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #2e66e5;
+}
+
+/* ===== Buttons ===== */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.button-secondary {
+  background: #f7f8fa;
+  border: 1px solid #d4dae5;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.button-primary {
+  background: #2e66e5;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.button-primary:hover {
+  background: #1f4fc3;
+}

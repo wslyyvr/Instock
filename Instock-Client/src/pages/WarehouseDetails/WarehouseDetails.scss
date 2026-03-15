@@ -1,0 +1,465 @@
+@use "./../../styles/variables.scss" as *;
+@use "./../../styles/mixin.scss" as *;
+@use "./../../styles/global.scss" as *;
+
+.warehouse-details {
+  overflow-y: visible;
+  max-height: none;
+
+  @include desktop {
+    max-height: 672px;
+    overflow-y: auto;
+  }
+  background-color: $color-white;
+  border-radius: 3px;
+  // Next few added by Mike
+  z-index: 2;
+
+  position: absolute;
+  width: 80%;
+
+  top: 92px;
+  left: 130px;
+box-shadow: 0 2px 5px rgba(19, 24, 44, 0.1);
+  // Next few added by Mike
+  @include desktop {
+    min-width: 1020px;
+    // margin: 92px 130px;// removed by Mkke
+    box-shadow: 0 2px 5px rgba(19, 24, 44, 0.1);
+    width: 80%;
+    max-height: 672px;
+    top: 92px;
+    left: 130px;
+    z-index: 2;
+    //border: 1px solid red;
+  }
+
+  // margin: 92px 130px;// removed by Mkke
+  @include tablet {
+    left: 32px;
+    width: 91.1%;
+  }
+
+  // margin: 92px 130px;// removed by Mkke
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 30px 0 30px;
+    border-bottom: 1px solid $color-cloud;
+
+    &-left {
+      display: flex;
+      gap: 8px;
+
+      &-back {
+        height: 24px;
+        width: 24px;
+        position: relative;
+        top: 34px;
+      }
+
+      &-title {
+        @include desktop {
+          font-size: 32px;
+          font-weight: 600;
+          color: $color-instock-black;
+        }
+      }
+    }
+
+    &-right {
+      padding: 24px;
+
+      &-edit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 38px;
+        padding: 8px 16px;
+        gap: 10px;
+        background-color: $color-instock-indigo;
+        border-radius: 20px;
+        color: $color-white;
+
+        img {
+          height: 20px;
+        }
+      }
+    }
+  }
+
+  &__details {
+    display: flex;
+    padding: 27px 30px;
+    text-align: left;
+
+    &-header {
+      color: $color-slate;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    &-body {
+      font-size: 14px;
+      color: $color-instock-black;
+      width: 100%;
+      &-address{
+        padding-bottom: 20px;
+        @include tablet{
+          padding: 0;
+        }
+        @include desktop{
+          padding: 0;
+        }
+      }
+      @include tablet{
+        width: 150px;
+      }
+      @include desktop{
+        width: 150px;
+      }
+    }
+
+    &-address {
+      width: 50vw;
+      
+    }
+    
+    &-contactname {
+      width: 40vw;
+      padding: 0 0px 0 30px;
+      border-left: 1px solid $color-cloud;
+    }
+
+    &-contactinfo {
+      width: 40vw;
+    }
+  }
+
+  &__table {
+    &-header {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      height: 40px;
+      padding: 0 30px;
+      background-color: #f7f8f9;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: $color-slate;
+
+      &-item {
+        width: 21vw;
+      }
+
+      &-category {
+        width: 16vw;
+      }
+
+      &-status {
+        width: 28vw;
+      }
+
+      &-quantity {
+        width: 20vw;
+      }
+
+      &-actions {
+        width: 8vw;
+      }
+
+      &-sort {
+        width: 16px;
+        height: 16px;
+        margin-left: 4px;
+      }
+    }
+
+    &-body {
+      display: flex;
+      align-items: center;
+      padding: 16px 30px;
+      border-bottom: 1px solid #e1e4ea;
+      font-size: 14px;
+      text-align: left;
+      
+
+      &-item {
+        width: 21vw;
+        color: $color-instock-indigo;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        font-weight: 600;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      &-category {
+        width: 16vw;
+      }
+
+      &-status {
+        width: 28vw;
+        text-transform: uppercase;
+      }
+
+      &-quantity {
+        width: 20vw;
+      }
+
+      &-actions {
+        display: flex;
+        width: 8vw;
+        gap: 20px;
+
+        img {
+          width: 20px;
+          height: 20px;
+        }
+      }
+    }
+  }
+}
+
+.tablet-desktop-only {
+  display: none;
+
+  @include tablet {
+    display: block;
+  }
+
+  @include desktop {
+    display: block;
+  }
+}
+
+.mobile-only {
+  display: block;
+  // next few line add by Mike
+  position: absolute;
+  z-index: 2;
+
+  
+    position: absolute;
+    width: 92%;
+    top: 136px;
+    // left: 16px;
+    max-height: 1790px;
+    z-index: 2;
+  
+
+  @include tablet {
+    display: none;
+  }
+
+  @include desktop {
+    display: none;
+  }
+}
+
+.warehouse-details-mobile {
+  background-color: $color-white;
+  border-radius: 3px;
+  box-shadow: 0 2px 5px rgba(19, 24, 44, 0.1);
+
+  .warehouse-details {
+    border-radius: 0;
+
+    &__header {
+      padding: 8px 16px;
+      border-bottom: 1px solid $color-cloud;
+
+      &-left {
+        align-items: center;
+        gap: 12px;
+
+        &-back {
+          position: relative;
+          top: 0px;
+        }
+      }
+
+      &-right {
+        display: flex;
+        align-items: center;
+
+        &-edit {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+    }
+
+    &__details {
+      padding: 16px;
+      flex-direction: column;
+      gap: 16px;
+      border-bottom: 1px solid $color-cloud;
+
+      &-address,
+      &-contactname,
+      &-contactinfo {
+        width: 100%;
+        padding: 0;
+        border-left: 0;
+      }
+
+      .warehouse-details__second {
+        display: flex;
+        gap: 24px;
+      }
+    }
+
+    &__table {
+      display: flex;
+      border-bottom: 1px solid $color-cloud;
+
+      &-left,
+      &-right {
+        flex: 1;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        //gap: 8px;
+      }
+
+      &-right {
+        align-items: flex-start;
+      }
+
+      &-left-header,
+      &-right-header {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: $color-slate;
+        display: flex;
+        align-items: flex-start;
+      }
+
+      &-left-item-body {
+        font-weight: 600;
+        color: $color-instock-indigo;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+          margin-bottom: 16px;
+  @include tablet{
+    margin-bottom: 0px;
+  }
+  @include desktop{
+    margin-bottom: 0px;
+  }
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      &-left-category-body {
+        display: flex;
+        align-items: flex-start;
+        font-size: 13px;
+          margin-bottom:16px;
+  @include tablet{
+    margin-bottom: 0px;
+  }
+  @include desktop{
+    margin-bottom: 0px;
+  }
+      }
+
+      &-right-quantity-body {
+        font-size: 13px;
+          margin-bottom: 16px;
+  @include tablet{
+    margin-bottom: 0px;
+  }
+  @include desktop{
+    margin-bottom: 0px;
+  }
+      }
+
+      &-left-action-body,
+      &-right-action-body {
+        margin-top: auto;
+      }
+
+      &-left-action-body {
+        display: flex;
+        justify-content: flex-start;
+      }
+
+      &-right-action-body {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+      }
+
+      &-left-action-body img,
+      &-right-action-body img {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+}
+
+.warehouse-details-page,
+.warehouse-details-mobile,
+.warehouse-details-mobile .warehouse-details {
+  background-color: $color-white;
+}
+
+.status-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  @include tablet{
+    margin-bottom: 0px;
+  }
+  @include desktop{
+    margin-bottom: 0px;
+  }
+}
+
+.status--in-stock {
+  color: #158463;
+  background-color: rgba(21, 132, 99, 0.15);
+}
+
+.status--out-of-stock {
+  color: #c92020;
+  background-color: rgba(201, 32, 32, 0.12);
+}
+
+.warehouse-details__table-body-item-cheveron,
+.warehouse-details__table-left-item-cheveron-body {
+  display: inline-block;
+  transition: transform 200ms ease;
+  will-change: transform;
+}
+
+.warehouse-details__table-body:hover 
+  .warehouse-details__table-body-item-cheveron,
+.warehouse-details__table:hover 
+  .warehouse-details__table-left-item-cheveron-body {
+  transform: translateX(4px);
+}
